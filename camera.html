@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="journal-hero">
+
+        <h1>
+            Facial Emotion Detection 📷
+        </h1>
+
+        <p>
+            Detect emotional expressions
+            using AI-powered facial analysis.
+        </p>
+
+    </div>
+
+    <div class="insight-card">
+
+        <video
+            id="video"
+            width="500"
+            height="350"
+            autoplay
+        ></video>
+
+        <br><br>
+
+        <button onclick="captureEmotion()">
+            Detect Emotion
+        </button>
+
+        <h2 id="result"></h2>
+
+    </div>
+
+</div>
+
+<script>
+
+    const video =
+    document.getElementById('video');
+
+    navigator.mediaDevices
+    .getUserMedia({ video: true })
+
+    .then(stream => {
+
+        video.srcObject = stream;
+    });
+
+    function captureEmotion(){
+
+        document.getElementById(
+            "result"
+        ).innerHTML =
+        "Emotion detection coming next...";
+    }
+
+</script>
+
+{% endblock %}

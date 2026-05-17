@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        MindEase AI
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            MindEase AI
+        </div>
+
+        <div class="nav-links">
+            
+
+            <a href="/dashboard">Home</a>
+
+            <a href="/companion">Companion</a>
+
+            <a href="/journal">Journal</a>
+
+            <a href="/activities">Activities</a>
+
+            <a href="/inspire">Inspire</a>
+
+            <a href="/insights">Insights</a>
+            
+            <a href="/sos">SOS</a>
+
+            <a href="/mood-history">Mood History</a>
+
+            <a href="/camera">Camera AI</a>
+
+        </div>
+
+    </nav>
+
+    <!-- PAGE CONTENT -->
+
+    {% block content %}
+
+    {% endblock %}
+
+</body>
+
+</html>

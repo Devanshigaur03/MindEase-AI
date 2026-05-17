@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MindEase AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            MindEase AI
+        </div>
+        
+
+        <ul class="nav-links">
+            <li><a href="/dashboard">Home</a></li>
+            <li><a href="/companion">Companion</a></li>
+            <li><a href="/journal">Journal</a></li>
+            <li><a href="/activities">Activities</a></li>
+            <li><a href="/inspire">Inspire</a></li>
+            <li><a href="/insights">Insights</a></li>
+        </ul>
+
+    </nav>
+    <!-- DAILY AFFIRMATION -->
+
+<div class="affirmation-card">
+
+    <h2>
+        Daily Affirmation ✨
+    </h2>
+
+    <p>
+        "{{ daily_affirmation }}"
+    </p>
+
+</div>
+
+    <!-- Dashboard Container -->
+
+    <div class="dashboard-container">
+
+        <!-- Greeting Section -->
+
+        <div class="greeting-card">
+
+            <h1>
+                Good Evening 👋
+            </h1>
+
+            <p>
+                How are you feeling today?
+            </p>
+
+        </div>
+
+        <!-- Quick Actions -->
+
+        <div class="quick-actions">
+
+            <a href="/companion" class="action-card">
+                💬
+                <span>Companion</span>
+            </a>
+
+            <a href="/journal" class="action-card">
+                ✍️
+                <span>Journal</span>
+            </a>
+
+            <a href="/activities" class="action-card">
+                🧘
+                <span>Activities</span>
+            </a>
+
+        </div>
+
+        <!-- Mood Tracker -->
+
+        <div class="mood-card">
+
+            <form method="POST" action="/save_mood">
+
+    <div class="mood-options">
+
+        <label>
+            <input type="radio" name="mood" value="Happy" required>
+            😊
+        </label>
+
+        <label>
+            <input type="radio" name="mood" value="Calm">
+            😌
+        </label>
+
+        <label>
+            <input type="radio" name="mood" value="Sad">
+            😔
+        </label>
+
+        <label>
+            <input type="radio" name="mood" value="Anxious">
+            😟
+        </label>
+
+    </div>
+
+    <textarea
+        name="note"
+        placeholder="Write how you feel today..."
+    ></textarea>
+
+    <button type="submit" class="save-mood-btn">
+        Save Mood
+    </button>
+
+</form>
+
+        </div>
+
+        <!-- Stats Section -->
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <h3>12</h3>
+                <p>Check-ins</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>5</h3>
+                <p>Journal Entries</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>8 Days</h3>
+                <p>Streak</p>
+            </div>
+
+        </div>
+        <!-- =========================
+     EMOTION CHART
+========================= -->
+
+
+<div class="emotion-chart-section">
+    
+
+    <h2>
+        Emotional Trends 📊
+    </h2>
+
+    <canvas id="emotionChart"></canvas>
+
+</div>
+
+
+        <!-- Insight Preview -->
+
+        <div class="insight-card">
+
+            <h2>Today's Insight</h2>
+
+            <p>
+                You seem calmer on days when you journal consistently.
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

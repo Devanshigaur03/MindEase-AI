@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal - MindEase AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Background Shapes -->
+
+    <div class="bg-shape shape1"></div>
+    <div class="bg-shape shape2"></div>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            MindEase AI
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/dashboard">Home</a></li>
+            <li><a href="/companion">Companion</a></li>
+            <li><a href="/journal">Journal</a></li>
+            <li><a href="/activities">Activities</a></li>
+            <li><a href="/inspire">Inspire</a></li>
+            <li><a href="/insights">Insights</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Journal Container -->
+
+    <div class="journal-container">
+
+        <div class="journal-card">
+
+            <h1>Daily Reflection ✍️</h1>
+
+            <p>
+                Write your thoughts freely.
+                Your journal is a safe space.
+            </p>
+
+            <!-- Journal Text Area -->
+
+            <form method="POST" action="/save_journal">
+
+    <textarea
+        name="content"
+        placeholder="How was your day today?"
+        required
+    ></textarea>
+
+    <button type="submit" class="journal-btn">
+        Save Journal
+    </button>
+
+</form>
+
+            <!-- Save Button -->
+
+            <button class="journal-btn">
+                Save Journal
+            </button>
+
+        </div>
+
+        <!-- AI Insight Section -->
+
+        <div class="journal-insight-card">
+
+            <h2>AI Emotional Insight</h2>
+
+            <p>
+                Your recent writing suggests signs of stress
+                and mental fatigue. Consider taking short mindful breaks.
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

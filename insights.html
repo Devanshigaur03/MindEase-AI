@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <div class="journal-hero">
+
+        <h1>
+            AI Emotional Insights 🧠
+        </h1>
+
+        <p>
+            Personalized emotional wellness
+            recommendations generated from
+            your journal reflections.
+        </p>
+
+    </div>
+
+    {% for item in recommendations %}
+
+    <div class="insight-card">
+
+        <h2>
+            Detected Emotion:
+            {{ item.emotion }}
+        </h2>
+
+        <p>
+            {{ item.content }}
+        </p>
+
+        <small>
+            {{ item.created_at }}
+        </small>
+
+        <hr>
+
+        <h3>
+            🌿 Wellness Tip
+        </h3>
+
+        <p>
+            {{ item.tip }}
+        </p>
+
+        <h3>
+            🧘 Recommended Activity
+        </h3>
+
+        <p>
+            {{ item.activity }}
+        </p>
+
+        <h3>
+            ✨ Motivational Quote
+        </h3>
+
+        <p>
+            "{{ item.quote }}"
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

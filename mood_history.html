@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- HERO -->
+
+    <div class="journal-hero">
+
+        <h1>
+            Mood History 📅
+        </h1>
+
+        <p>
+            Track your emotional journey
+            and reflect on your mental wellness
+            over time.
+        </p>
+
+    </div>
+
+    <!-- MOOD TIMELINE -->
+
+    {% for mood in moods %}
+
+    <div class="mood-card">
+
+        <div class="mood-header">
+
+            <h2>
+                {{ mood['emotion'] }}
+            </h2>
+
+            <small>
+                {{ mood['created_at'] }}
+            </small>
+
+        </div>
+
+        <p>
+            {{ mood['content'] }}
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

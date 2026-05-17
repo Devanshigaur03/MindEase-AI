@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- HERO -->
+
+    <div class="journal-hero">
+
+        <h1>
+            AI Companion 💬
+        </h1>
+
+        <p>
+            Talk openly with your AI wellness companion.
+            Your conversations stay supportive,
+            mindful, and emotionally aware.
+        </p>
+
+    </div>
+
+    <!-- CHAT SECTION -->
+<!-- AI SUPPORT CARDS -->
+
+<div class="card-grid">
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">🌿</div>
+
+        <h2>
+            Emotional Support
+        </h2>
+
+        <p>
+            Your AI companion listens carefully
+            and provides mindful emotional support
+            during stressful moments.
+        </p>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">🧘</div>
+
+        <h2>
+            Mindfulness Guidance
+        </h2>
+
+        <p>
+            Receive calming breathing exercises,
+            grounding techniques, and wellness
+            recommendations based on emotions.
+        </p>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">💙</div>
+
+        <h2>
+            Safe Conversations
+        </h2>
+
+        <p>
+            Talk openly in a safe and supportive
+            environment designed to encourage
+            reflection and emotional awareness.
+        </p>
+
+    </div>
+
+</div>
+    <div class="chat-wrapper">
+<div class="companion-intro">
+
+    <h2>
+        Start a Conversation ✨
+    </h2>
+
+    <p>
+        You can talk about stress, anxiety,
+        overthinking, burnout, motivation,
+        relationships, or daily emotions.
+
+        Your AI companion responds with
+        emotionally supportive conversations
+        and wellness guidance.
+    </p>
+
+    <div class="starter-prompts">
+
+        <div class="prompt-card">
+            “I feel stressed today”
+        </div>
+
+        <div class="prompt-card">
+            “I feel anxious about my future”
+        </div>
+
+        <div class="prompt-card">
+            “Help me calm my mind”
+        </div>
+
+    </div>
+
+</div>
+        <!-- CHAT HISTORY -->
+
+        <div class="chat-history">
+
+            {% for chat in chat_history %}
+
+                <div class="
+                    {% if chat.role == 'user' %}
+                        user-message
+                    {% else %}
+                        ai-message
+                    {% endif %}
+                ">
+
+                    {{ chat.message }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- INPUT -->
+
+        <form
+            method="POST"
+            action="/chat"
+            class="chat-form"
+        >
+
+            <input
+                type="text"
+                name="message"
+                placeholder="Talk with your AI companion..."
+                required
+            >
+
+            <div class="chat-buttons">
+
+                <button type="submit">
+                    Send
+                </button>
+
+                <button
+                    type="button"
+                    onclick="startListening()"
+                >
+                    🎤 Speak
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- VOICE SCRIPT -->
+
+<script>
+
+function startListening(){
+
+    const recognition =
+    new webkitSpeechRecognition();
+
+    recognition.lang = "en-US";
+
+    recognition.start();
+
+    recognition.onresult = function(event){
+
+        const transcript =
+        event.results[0][0].transcript;
+
+        document.querySelector(
+            'input[name="message"]'
+        ).value = transcript;
+    };
+}
+
+// AI Voice Reply
+
+window.onload = function(){
+
+    const aiMessages =
+    document.querySelectorAll('.ai-message');
+
+    if(aiMessages.length > 0){
+
+        const latestMessage =
+        aiMessages[
+            aiMessages.length - 1
+        ].innerText;
+
+        const speech =
+        new SpeechSynthesisUtterance(
+            latestMessage
+        );
+
+        speech.lang = "en-US";
+
+        speech.rate = 1;
+
+        window.speechSynthesis.speak(
+            speech
+        );
+    }
+};
+
+</script>
+
+{% endblock %}
